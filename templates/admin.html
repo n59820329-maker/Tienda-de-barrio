@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+    <link rel="stylesheet" href="./static/style.css">
+
+    <title>Usuarios</title>
+
+</head>
+
+<body>
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-10">
+                <h2 class="text-success mb-4">
+                    Tabla de Usuarios Registrados
+                </h2>
+                <div class="card shadow rounded-4 border-0">
+                    <div class="bg-success rounded-top-4" style="height: 10px;">
+                    </div>
+                    <div class="card-body">
+                        <table class="table table-striped align-middle">
+                            <tr style="background-color: #198754; color: white;">
+                                <th>id</th>
+                                <th>Nombre</th>
+                                <th>Correo</th>
+                                <th>Contraseña</th>
+                                <th>Rol</th>
+                                <th></th>
+                                <th></th>
+                            </tr>
+                            {% for user in users %}
+                            <tr>
+                                <td>{{user[0]}}</td>
+                                <td>{{user[1]}}</td>
+                                <td>{{user[2]}}</td>
+                                <td>{{user[3]}}</td>
+                                <td>{{user[4]}}</td>
+                                <td><a href="/delete/{{user[0]}}" class="btn btn-outline-danger rounded-3"> Eliminar</a>
+                                </td>
+                                <td><a href="/edit/{{user[0]}}" class="btn btn-success rounded-3">Editar</a> </td>
+                            </tr>
+                            {% endfor %}
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="text-success mb-4">
+            Tabla del Carrito
+        </h2>
+        <div class="card shadow rounded-4 border-0">
+            <div class="bg-success rounded-top-4" style="height: 10px;">
+            </div>
+            <div class="card-body">
+                <table class="table table-striped overflow-hidden align-middle">
+                    <tr style="background-color: #198754; color: white;">
+                        <th>ID carrito</th>
+                        <th>ID usuario</th>
+                        <th>ID producto</th>
+                        <th>Cantidad</th>
+                        <th></th>
+                    </tr>
+                    {% for item in carrito %}
+                    <tr>
+                        <td>{{item[0]}}</td>
+                        <td>{{item[1]}}</td>
+                        <td>{{item[2]}}</td>
+                        <td>{{item[3]}}</td>
+                        <td> <a href="/deletecarrito/{{item[0]}}" class="btn btn-outline-danger rounded-3">Eliminar</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </table>
+            </div>
+        </div>
+
+        <h2 class="text-success mb-4">
+            Tabla de Productos
+        </h2>
+        <div class="card shadow rounded-4 border-0">
+            <div class="bg-success rounded-top-4" style="height: 10px;">
+            </div>
+            <div class="card-body">
+                <table class="table table-striped overflow-hidden align-middle">
+                    <tr style="background-color: #198754; color: white;">
+                        <th>ID producto</th>
+                        <th>Nombre</th>
+                        <th>Precio</th>
+                        <th>Imagen</th>
+                        <th></th>
+                        <th></th>
+                    </tr>
+                    {% for producto in productos %}
+                    <tr>
+                        <td>{{producto[0]}}</td>
+                        <td>{{producto[1]}}</td>
+                        <td>${{producto[2]}}</td>
+                        <td>
+                            <img src="{{ url_for('static', filename='img/' + producto[3]) }}" width="80"
+                                class="rounded-3 shadow-sm">
+                        </td>
+                        <td>
+                            <a href="/deleteproductos/{{producto[0]}}" class="btn btn-outline-danger rounded-3">
+
+                                Eliminar
+                            </a>
+                        </td>
+                        <td>
+                            <a href="/editproductos/{{producto[0]}}" class="btn btn-success rounded-3">
+
+                                Editar
+
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </table>
+            </div>
+        </div><br>
+        <h2 class="text-success mb-4">
+            Tabla de Compras
+        </h2>
+        <div class="card shadow rounded-4 border-0 mb-4">
+            <div class="bg-success rounded-top-4" style="height: 10px;">
+            </div>
+            <div class="card-body">
+                <table class="table table-striped align-middle">
+                    <thead>
+                        <tr style="background-color: #198754; color: white;">
+                            <th>
+                                ID compra
+                            </th>
+                            <th>
+                                ID usuario
+                            </th>
+                            <th>
+                                Nombre usuario
+                            </th>
+                            <th>
+                                ID producto
+                            </th>
+                            <th>
+                                Producto
+                            </th>
+                            <th>
+                                Precio
+                            </th>
+                            <th>
+                                Cantidad
+                            </th>
+                            <th>
+                                Subtotal
+                            </th>
+                            <th>
+                                Fecha
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% set total_ventas = namespace(value=0) %}
+                        {% for compra in compras %}
+                        {% set subtotal = compra[5] * compra[6] %}
+                        {% set total_ventas.value = total_ventas.value + subtotal %}
+                        <tr>
+                            <td>
+                                {{ compra[0] }}
+                            </td>
+                            <td>
+                                {{ compra[1] }}
+                            </td>
+                            <td>
+                                {{ compra[2] }}
+                            </td>
+                            <td>
+                                {{ compra[3] }}
+                            </td>
+                            <td>
+                                {{ compra[4] }}
+                            </td>
+                            <td>
+                                ${{ compra[5] }}
+                            </td>
+                            <td>
+                                {{ compra[6] }}
+                            </td>
+                            <td class="text-success fw-bold">
+                                ${{ subtotal }}
+                            </td>
+                            <td>
+                                {{ compra[7] }}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="7" class="text-end fw-bold fs-5">
+                                Total ventas:
+                            </td>
+                            <td class="fw-bold fs-5 text-success">
+                                ${{ total_ventas.value }}
+                            </td>
+                            <td></td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+        <div class="col-2 d-flex gap-2 justify-content-center">
+            <a href="/addproductos" class="btn btn-primary">
+                Añadir producto
+            </a>
+            <a href="/" class="btn btn-light">
+                🚪
+            </a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+        integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+        crossorigin="anonymous"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js"
+        integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y"
+        crossorigin="anonymous"></script>
+
+</body>
+
+</html>
