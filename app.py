@@ -112,22 +112,21 @@ def addProducto():
 
     return redirect('/admin')
 
+#def init_db():
+#    conn = get_db_connection()
+#   cursor = conn.cursor()
+#   cursor.execute('''
+#       CREATE TABLE IF NOT EXISTS productos(
+#           id INT AUTO_INCREMENT PRIMARY KEY,
+#           nombre VARCHAR(100) NOT NULL,
+#           precio INT NOT NULL,
+#           imagen VARCHAR(255) NOT NULL
+#       )
+#   ''')
+#  conn.commit()
+# conn.close()
 
-def init_db():
-    conn = get_db_connection()
-    cursor = conn.cursor()
-    cursor.execute('''
-        CREATE TABLE IF NOT EXISTS productos(
-            id INT AUTO_INCREMENT PRIMARY KEY,
-            nombre VARCHAR(100) NOT NULL,
-            precio INT NOT NULL,
-            imagen VARCHAR(255) NOT NULL
-        )
-    ''')
-    conn.commit()
-    conn.close()
-
-init_db()
+#init_db()
 
 @app.route('/agregaralcarrito', methods=['POST'])
 def agregaralcarrito():
